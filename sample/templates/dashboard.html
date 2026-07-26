@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Wanda Vision{% endblock %}
+
+{% block content %}
+<section class="auth-card auth-card--wide dashboard-card">
+    <header class="auth-card__header">
+        <span class="auth-card__badge">Member Zone</span>
+        <h1>Welcome, {{ current_user.first_name }}!</h1>
+        <p class="auth-card__subtitle">You are signed in to Wanda Vision</p>
+    </header>
+
+    <div class="profile-grid">
+        <div class="profile-item">
+            <span class="profile-label">Full Name</span>
+            <span class="profile-value">{{ current_user.full_name }}</span>
+        </div>
+        <div class="profile-item">
+            <span class="profile-label">Email</span>
+            <span class="profile-value">{{ current_user.email }}</span>
+        </div>
+        <div class="profile-item">
+            <span class="profile-label">Age</span>
+            <span class="profile-value">{{ current_user.age if current_user.age else '—' }}</span>
+        </div>
+        <div class="profile-item">
+            <span class="profile-label">Role</span>
+            <span class="profile-value">{{ current_user.role | capitalize if current_user.role else '—' }}</span>
+        </div>
+        <div class="profile-item">
+            <span class="profile-label">Sign-in Method</span>
+            <span class="profile-value">
+                {% if current_user.is_oauth_user %}
+                    {{ current_user.oauth_provider | capitalize }}
+                {% else %}
+                    Email & Password
+                {% endif %}
+            </span>
+        </div>
+    </div>
+
+    <a href="{{ url_for('auth.logout') }}" class="btn btn-primary btn-logout">Sign Out</a>
+</section>
+{% endblock %}

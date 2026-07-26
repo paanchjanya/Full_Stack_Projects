@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #EAF3EF;
+  --bg-panel: #FFFFFF;
+  --bg-inset: #DCEAE3;
+  --ink-primary: #0B1F1A;
+  --ink-secondary: #4A5C56;
+  --ink-muted: #8A9B95;
+  --accent-primary: #0E7C66;
+  --accent-secondary: #1B4DFF;
+  --accent-danger: #E24B4A;
+  --accent-warning: #EF9F27;
+  --note-yellow: #F5D949;
+  --note-pink: #F5A9C8;
+  --note-blue: #A9D9F5;
+  --tag-navy: #1B2A6B;
+  --tag-green: #0E7C66;
+  --tag-terracotta: #B5654A;
+  --tag-charcoal: #2B2F2E;
+  --shadow-sm: 2px 2px 0 var(--ink-primary);
+  --shadow-md: 4px 4px 0 var(--ink-primary);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 350ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+body {
+  margin: 0;
+  font-weight: 400;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+::selection {
+  background: var(--accent-secondary);
+  color: white;
+}
+
+.canvas-grid {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(rgba(11, 31, 26, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.brutal-transition {
+  transition-duration: var(--dur);
+  transition-timing-function: var(--ease);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,318 @@
+/* ── NeoBrutalism Welcome Page ── */
+
+:root {
+    --neo-black: #0a0a0a;
+    --neo-white: #ffffff;
+    --neo-lime: #c8f135;
+    --neo-yellow: #ffe066;
+    --neo-pink: #ff6b9d;
+    --neo-blue: #6ecbff;
+    --neo-purple: #b197fc;
+    --neo-border: 4px solid var(--neo-black);
+    --neo-shadow: 12px 12px 0 var(--neo-black);
+    --neo-shadow-sm: 6px 6px 0 var(--neo-black);
+    --font-display: "Archivo Black", sans-serif;
+    --font-body: "Space Grotesk", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--neo-black);
+    background: var(--neo-lime);
+    min-height: 100vh;
+}
+
+.welcome-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Dot-grid background */
+.welcome-grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(var(--neo-black) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── Nav ── */
+
+.welcome-nav {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 2rem;
+    background: var(--neo-yellow);
+    border-bottom: var(--neo-border);
+    box-shadow: 0 6px 0 var(--neo-black);
+}
+
+.welcome-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+}
+
+.welcome-signout {
+    padding: 0.6rem 1.25rem;
+    background: var(--neo-pink);
+    color: var(--neo-black);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    border: 3px solid var(--neo-black);
+    box-shadow: var(--neo-shadow-sm);
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.welcome-signout:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--neo-black);
+}
+
+/* ── Flashes ── */
+
+.welcome-flashes {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    width: 100%;
+    margin: 1rem auto 0;
+    padding: 0 1.5rem;
+}
+
+.welcome-flash {
+    padding: 0.875rem 1.25rem;
+    border: 3px solid var(--neo-black);
+    box-shadow: var(--neo-shadow-sm);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.welcome-flash--success { background: var(--neo-blue); }
+.welcome-flash--error { background: var(--neo-pink); }
+.welcome-flash--info { background: var(--neo-yellow); }
+
+/* ── Main hero ── */
+
+.welcome-main {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem 1.5rem 3rem;
+}
+
+.welcome-hero {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+}
+
+/* Decorative stickers */
+.welcome-sticker {
+    position: absolute;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    padding: 0.5rem 1rem;
+    border: 3px solid var(--neo-black);
+    box-shadow: var(--neo-shadow-sm);
+    z-index: 3;
+}
+
+.welcome-sticker--left {
+    top: -18px;
+    left: -10px;
+    background: var(--neo-pink);
+    transform: rotate(-4deg);
+}
+
+.welcome-sticker--right {
+    top: 24px;
+    right: -8px;
+    background: var(--neo-blue);
+    transform: rotate(3deg);
+}
+
+/* ── Welcome card ── */
+
+.welcome-card {
+    background: var(--neo-white);
+    border: var(--neo-border);
+    box-shadow: var(--neo-shadow);
+    padding: clamp(2rem, 5vw, 3.5rem);
+}
+
+.welcome-eyebrow {
+    display: inline-block;
+    background: var(--neo-purple);
+    border: 3px solid var(--neo-black);
+    box-shadow: var(--neo-shadow-sm);
+    padding: 0.35rem 0.9rem;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 1.75rem;
+}
+
+.welcome-headline {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 6vw, 4.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+}
+
+.welcome-name {
+    display: inline-block;
+    background: var(--neo-yellow);
+    border: 4px solid var(--neo-black);
+    box-shadow: 8px 8px 0 var(--neo-black);
+    padding: 0.05em 0.25em;
+    color: var(--neo-black);
+}
+
+.welcome-body {
+    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+    font-weight: 500;
+    line-height: 1.65;
+    max-width: 38em;
+    margin-bottom: 2rem;
+    border-left: 6px solid var(--neo-black);
+    padding-left: 1.25rem;
+}
+
+.welcome-body strong {
+    font-weight: 700;
+    background: var(--neo-lime);
+    padding: 0 0.2em;
+}
+
+/* Role tag */
+.welcome-role-tag {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    background: var(--neo-blue);
+    border: 3px solid var(--neo-black);
+    box-shadow: var(--neo-shadow-sm);
+    padding: 0.875rem 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.welcome-role-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.welcome-role-value {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+}
+
+/* Stats row */
+.welcome-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.welcome-stat {
+    background: var(--neo-lime);
+    border: 3px solid var(--neo-black);
+    box-shadow: var(--neo-shadow-sm);
+    padding: 1rem 1.25rem;
+}
+
+.welcome-stat-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.35rem;
+}
+
+.welcome-stat-value {
+    font-weight: 700;
+    font-size: 1rem;
+    word-break: break-word;
+}
+
+.welcome-closer {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.5vw, 1.6rem);
+    line-height: 1.35;
+    background: var(--neo-pink);
+    border: 3px solid var(--neo-black);
+    box-shadow: var(--neo-shadow-sm);
+    padding: 1.25rem 1.5rem;
+}
+
+/* ── Footer ── */
+
+.welcome-footer {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 1rem 1.5rem;
+    background: var(--neo-black);
+    color: var(--neo-lime);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 640px) {
+    .welcome-nav {
+        padding: 1rem 1.25rem;
+    }
+
+    .welcome-sticker--left {
+        left: 0;
+        top: -28px;
+    }
+
+    .welcome-sticker--right {
+        right: 0;
+        top: auto;
+        bottom: -20px;
+    }
+
+    .welcome-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-card {
+        padding: 1.75rem 1.25rem;
+    }
+}

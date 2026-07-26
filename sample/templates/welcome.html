@@ -1,0 +1,48 @@
+{% extends "welcome_base.html" %}
+
+{% block title %}Welcome, {{ current_user.first_name }} — Wanda Vision{% endblock %}
+
+{% block content %}
+<section class="welcome-hero">
+    <div class="welcome-sticker welcome-sticker--left" aria-hidden="true">NEW MEMBER</div>
+    <div class="welcome-sticker welcome-sticker--right" aria-hidden="true">★ WELCOME ★</div>
+
+    <div class="welcome-card">
+        <p class="welcome-eyebrow">You're officially in</p>
+
+        <h1 class="welcome-headline">
+            It's great,
+            <span class="welcome-name">{{ current_user.first_name }}</span>
+            — you've joined!
+        </h1>
+
+        <p class="welcome-body">
+            We're thrilled to have you here at <strong>Wanda Vision</strong>, and we're
+            already looking forward to your contribution. Your presence makes this
+            community stronger.
+        </p>
+
+        {% if current_user.role %}
+        <div class="welcome-role-tag">
+            <span class="welcome-role-label">Your role</span>
+            <span class="welcome-role-value">{{ current_user.role | capitalize }}</span>
+        </div>
+        {% endif %}
+
+        <div class="welcome-stats">
+            <div class="welcome-stat">
+                <span class="welcome-stat-label">Member</span>
+                <span class="welcome-stat-value">{{ current_user.full_name }}</span>
+            </div>
+            <div class="welcome-stat">
+                <span class="welcome-stat-label">Signed in as</span>
+                <span class="welcome-stat-value">{{ current_user.email }}</span>
+            </div>
+        </div>
+
+        <p class="welcome-closer">
+            Go make something brilliant — we can't wait to see what you bring.
+        </p>
+    </div>
+</section>
+{% endblock %}

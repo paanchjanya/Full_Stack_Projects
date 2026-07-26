@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  /* Colors */
+  --bg-primary: #fcfaf6;
+  --bg-secondary: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #5a5a5a;
+  --text-muted: #8a8a8a;
+  --border-primary: #1a1a1a;
+  --shadow-primary: #1a1a1a;
+  
+  --color-yellow: #ffe600;
+  --color-cyan: #00f0ff;
+  --color-pink: #ff007f;
+  --color-green: #39ff14;
+  --color-purple: #8d36ff;
+  --color-white: #ffffff;
+  --color-orange: #ff6b00;
+  --color-blue: #2b6eff;
+
+  /* Font mappings */
+  --font-headers: 'Space Grotesk', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  
+  /* Layout sizes */
+  --navbar-height: 80px;
+  --sidebar-width: 260px;
+  
+  /* Border & Shadow tokens */
+  --brutalist-border: 3px solid var(--border-primary);
+  --brutalist-shadow: 6px 6px 0px var(--shadow-primary);
+  --brutalist-shadow-hover: 9px 9px 0px var(--shadow-primary);
+  --brutalist-shadow-active: 2px 2px 0px var(--shadow-primary);
+  --brutalist-radius: 4px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headers);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+  border-left: var(--brutalist-border);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-primary);
+  border: 2px solid var(--bg-primary);
+  border-radius: var(--brutalist-radius);
+}
+
+/* General Layouts */
+.main-wrapper {
+  display: flex;
+  min-height: calc(100vh - var(--navbar-height));
+  margin-top: var(--navbar-height);
+}
+
+/* Reusable Neobrutalist CSS Components */
+
+/* Cards */
+.brutalist-card {
+  background-color: var(--bg-secondary);
+  border: var(--brutalist-border);
+  box-shadow: var(--brutalist-shadow);
+  border-radius: var(--brutalist-radius);
+  padding: 24px;
+  position: relative;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.brutalist-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--brutalist-shadow-hover);
+}
+
+/* Buttons */
+.brutalist-btn {
+  font-family: var(--font-headers);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  padding: 12px 20px;
+  background-color: var(--bg-secondary);
+  border: var(--brutalist-border);
+  box-shadow: var(--brutalist-shadow);
+  border-radius: var(--brutalist-radius);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: all 0.1s ease;
+}
+
+.brutalist-btn:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--brutalist-shadow-hover);
+}
+
+.brutalist-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--brutalist-shadow-active);
+}
+
+.brutalist-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: var(--brutalist-shadow) !important;
+}
+
+/* Button color styles */
+.brutalist-btn-yellow { background-color: var(--color-yellow); }
+.brutalist-btn-cyan { background-color: var(--color-cyan); }
+.brutalist-btn-pink { background-color: var(--color-pink); color: var(--color-white); }
+.brutalist-btn-green { background-color: var(--color-green); }
+.brutalist-btn-purple { background-color: var(--color-purple); color: var(--color-white); }
+.brutalist-btn-orange { background-color: var(--color-orange); color: var(--color-white); }
+
+/* Input Fields */
+.brutalist-input {
+  font-family: var(--font-body);
+  width: 100%;
+  padding: 14px;
+  font-size: 1rem;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+  border: var(--brutalist-border);
+  border-radius: var(--brutalist-radius);
+  outline: none;
+  box-shadow: 3px 3px 0px var(--shadow-primary);
+  transition: all 0.1s ease;
+}
+
+.brutalist-input:focus {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--brutalist-shadow);
+}
+
+/* Badges */
+.brutalist-badge {
+  font-family: var(--font-headers);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border: 2px solid var(--border-primary);
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.brutalist-badge-yellow { background-color: var(--color-yellow); }
+.brutalist-badge-cyan { background-color: var(--color-cyan); }
+.brutalist-badge-green { background-color: var(--color-green); }
+.brutalist-badge-pink { background-color: var(--color-pink); color: var(--color-white); }
+.brutalist-badge-purple { background-color: var(--color-purple); color: var(--color-white); }
+.brutalist-badge-orange { background-color: var(--color-orange); color: var(--color-white); }
+.brutalist-badge-blue { background-color: var(--color-blue); color: var(--color-white); }
+
+/* Modal Box */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(26, 26, 26, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+.modal-content {
+  width: 90%;
+  max-width: 500px;
+  background-color: var(--bg-secondary);
+  border: var(--brutalist-border);
+  box-shadow: 8px 8px 0px var(--shadow-primary);
+  border-radius: var(--brutalist-radius);
+  animation: modalPop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes modalPop {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Skeleton Loaders */
+.skeleton-box {
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  animation: loadingSkeleton 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes loadingSkeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Toast Notifications Container */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 10000;
+}
+
+.toast-item {
+  border: var(--brutalist-border);
+  padding: 16px 24px;
+  border-radius: var(--brutalist-radius);
+  font-weight: 600;
+  box-shadow: 4px 4px 0px var(--shadow-primary);
+  animation: toastSlide 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes toastSlide {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}

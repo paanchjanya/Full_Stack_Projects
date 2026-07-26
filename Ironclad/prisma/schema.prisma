@@ -1,0 +1,144 @@
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  email     String   @unique
+  image     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  ownedWorkspaces Workspace[] @relation("WorkspaceOwner")
+  workspaceIds    String[]    @db.ObjectId
+  workspaces      Workspace[] @relation("WorkspaceMembers", fields: [workspaceIds], references: [id])
+}
+
+model Workspace {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  description String?
+  ownerId     String   @db.ObjectId
+  owner       User     @relation("WorkspaceOwner", fields: [ownerId], references: [id])
+  memberIds   String[] @db.ObjectId
+  members     User[]   @relation("WorkspaceMembers", fields: [memberIds], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  boards      Board[]
+
+  @@index([ownerId])
+}
+
+model Board {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  workspaceId String   @db.ObjectId
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  title       String
+  background  String
+  visibility  String   @default("private") // public | private
+  archived    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  lists       List[]
+
+  @@index([workspaceId])
+}
+
+model List {
+  id       String @id @default(auto()) @map("_id") @db.ObjectId
+  boardId  String @db.ObjectId
+  board    Board  @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  title    String
+  position Int
+
+  cards    Card[]
+
+  @@index([boardId])
+}
+
+model Card {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  listId      String   @db.ObjectId
+  list        List     @relation(fields: [listId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  position    Int
+  labels      String[] @default([])
+  memberIds   String[] @db.ObjectId
+  dueDate     DateTime?
+  archived    Boolean  @default(false)
+  createdBy   String   @db.ObjectId
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  checklist   ChecklistItem[]
+  comments    Comment[]
+  attachments Attachment[]
+  activities  Activity[]
+
+  @@index([listId])
+  @@index([memberIds])
+  @@index([dueDate])
+  @@index([archived])
+}
+
+model ChecklistItem {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  cardId    String   @db.ObjectId
+  card      Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  title     String
+  completed Boolean  @default(false)
+  position  Int
+}
+
+model Comment {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  cardId    String   @db.ObjectId
+  card      Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  userId    String   @db.ObjectId
+  content   String
+  createdAt DateTime @default(now())
+
+  @@index([cardId])
+}
+
+model Attachment {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  cardId      String   @db.ObjectId
+  card      Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  filename    String
+  url         String
+  uploadedBy  String   @db.ObjectId
+  createdAt   DateTime @default(now())
+}
+
+model Notification {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String   @db.ObjectId
+  type        String   // comment | assignment | due_date
+  title       String
+  description String
+  read        Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([userId, read])
+}
+
+model Activity {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  cardId    String   @db.ObjectId
+  card      Card     @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  userId    String   @db.ObjectId
+  action    String   // created | updated | archived | assigned | due_changed | checklist_completed
+  metadata  String   // JSON string of extra context (e.g. previous list -> new list)
+  createdAt DateTime @default(now())
+
+  @@index([cardId, createdAt])
+}

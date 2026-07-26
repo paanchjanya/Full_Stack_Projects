@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-bg-canvas: #EAF3EF;
+  --color-bg-panel: #FFFFFF;
+  --color-bg-inset: #DCEAE3;
+  --color-ink-primary: #0B1F1A;
+  --color-ink-secondary: #4A5C56;
+  --color-ink-muted: #8A9B95;
+  --color-accent-primary: #0E7C66;
+  --color-accent-secondary: #1B4DFF;
+  --color-accent-danger: #E24B4A;
+  --color-accent-warning: #EF9F27;
+
+  /* Fonts */
+  --font-display: var(--font-display), sans-serif;
+  --font-sans: var(--font-body), sans-serif;
+
+  /* Hard Shadows */
+  --shadow-sm: 2px 2px 0 var(--color-ink-primary);
+  --shadow-md: 4px 4px 0 var(--color-ink-primary);
+  --shadow-accent: 4px 4px 0 var(--color-accent-primary);
+
+  /* Transition timing and duration */
+  --transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-duration: 350ms;
+}
+
+/* Enforce border-radius: 0 everywhere, no exceptions */
+*, *::before, *::after {
+  border-radius: 0px !important;
+}
+
+body {
+  background-color: var(--color-bg-canvas);
+  color: var(--color-ink-primary);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* Global utility classes to ensure Neo-Brutalism styles are applied cleanly */
+.border-brutal {
+  border: 2px solid var(--color-ink-primary);
+}
+
+.transition-brutal {
+  transition: all 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}

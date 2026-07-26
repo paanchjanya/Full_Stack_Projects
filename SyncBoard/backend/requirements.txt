@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+motor
+pydantic>=2
+python-dotenv
